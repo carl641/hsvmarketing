@@ -26,10 +26,14 @@
       btn.setAttribute("aria-expanded", String(open));
     }
     btn.addEventListener("click", function () {
-      set(!item.classList.contains("open"));
+      // with a mouse, hover already opened it; a click shouldn't toggle it shut
+      set(hoverable.matches ? true : !item.classList.contains("open"));
     });
     item.addEventListener("mouseenter", function () { if (hoverable.matches) set(true); });
     item.addEventListener("mouseleave", function () { if (hoverable.matches) set(false); });
+    item.querySelector(".dropdown").addEventListener("click", function (e) {
+      if (e.target.closest("a")) set(false);
+    });
     item.addEventListener("focusout", function (e) {
       if (!item.contains(e.relatedTarget)) set(false);
     });
